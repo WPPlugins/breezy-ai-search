@@ -1,0 +1,150 @@
+=== Breezy AI Search ===
+Contributors: breezyteam
+Tags: search, ai search, site search, smart search, intelligent search
+Requires at least: 6.3
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+AI answers and smart site search for WordPress. Visitors ask in plain words and get answers from your own content.
+
+== Description ==
+
+**Give your visitors answers, not a list of links.**
+
+Breezy AI Search replaces WordPress's keyword search with AI that understands a question asked in plain words and answers it from your own pages, with links to where the answer came from. It only answers from your site's content.
+
+It works with the search box your theme already has. Connect the plugin, try it, switch it on.
+
+= What your visitors get =
+
+* **A direct answer** to their question, written from your own pages, with the sources shown.
+* **Follow-up conversation.** They can keep asking, and each answer remembers what they asked before.
+* **Search that understands meaning,** not just matching words. Typos and different wording still find the right page.
+* **Their own language.** The search box follows the visitor's browser language.
+* **PDF documents on your site** can be searched and answered from too.
+
+= What you get =
+
+* **Set up in a few minutes.** No code to paste, no API keys to copy.
+* **See what visitors ask,** and which questions your site doesn't answer yet. A good guide to what to write next.
+* **Stay in control.** Leave pages out of search, choose which pages come first for a search, and tell the AI how to talk about your brand.
+* **Your site stays fast.** We read your pages on our servers, not yours. The plugin adds one small script at the end of the page and creates no database tables.
+
+= How it works =
+
+1. Install the plugin and click **Start free trial**. No credit card needed.
+2. Your site address is filled in for you. We read your public pages and prepare your search.
+3. Back in WordPress, click **Try search** and ask a question.
+4. Choose where search appears, then **Switch search on**. Nothing changes on your live site until you do.
+
+Your account, the pages we have read, your analytics and your plan are managed in the Breezy AI Search portal. The plugin links you to the right place.
+
+= An account is needed =
+
+Breezy AI Search is a hosted service, and this plugin connects your site to it. You need a Breezy AI Search account to use it.
+
+* **Free for 14 days,** AI answers included. No credit card needed to start.
+* **Then choose a plan** that fits the size of your site. Plans and prices: [www.breezyplugins.com/ai-search/](https://www.breezyplugins.com/ai-search/)
+
+= "Powered by Breezy Plugins" =
+
+The search box shows a small "Powered by Breezy Plugins" line to your visitors. Want search to look entirely like your own feature? White-label, which removes the line, is included in our higher plans.
+
+= Good to know =
+
+* Works with WordPress's own search form, the Search block and most themes. You can also add a floating search button, or open search from any button or link on your site.
+* Search stays off on staging, development and local copies of your site unless you turn it on there, so test visits don't count in your analytics.
+* Works with page caching plugins. Clear the page cache after you switch search on or off.
+* Works with a strict Content Security Policy: everything travels on one script tag, with no inline script.
+* Part of the Breezy family. If you use the free [Breezy](https://wordpress.org/plugins/breezy/) plugin, AI Search appears in the same Breezy menu.
+
+Guides and help: [www.breezyplugins.com/ai-search/](https://www.breezyplugins.com/ai-search/)
+
+== External services ==
+
+This plugin connects your site to the Breezy AI Search service, operated by WhooshPro Pte Ltd. It is needed for the plugin to do anything: your pages are read, and visitors' questions are answered, on our servers.
+
+* **Search widget.** When search is switched on, visitors' browsers load the search widget from `ai-search-api.breezyplugins.com`. When a visitor searches, their question and the address of the page they are on are sent from their browser so we can answer. The widget keeps a random visitor ID in the browser's local storage, used only for the anonymous usage statistics you see in the portal. It sets no cookies. The widget also loads on the plugin's own settings page, so you can try search before switching it on.
+* **Reading your pages.** Once you connect, our crawler reads the public pages (and PDF documents) of your site to build your search. It reads only what any visitor can see.
+* **Connecting.** When you click Start free trial or I already have an account, your browser goes to the Breezy AI Search portal (`ai-search.breezyplugins.com`) and your site address is sent with it, to set up or find your account. The portal sends back the details the plugin needs: your site key, tenant ID and site ID.
+* **Ownership check.** The plugin adds a small, invisible verification tag to your homepage, and your site's server asks `ai-search-api.breezyplugins.com` to check it, sending your site key and site ID. The tag is removed when you disconnect or uninstall.
+
+Nothing is sent until you connect. The plugin does not send your WordPress users, passwords, posts or settings.
+
+Terms of Service: https://www.breezyplugins.com/terms-of-use/
+Privacy Policy: https://www.breezyplugins.com/privacy-policy/
+
+== Installation ==
+
+1. Install and activate the plugin.
+2. Open **Breezy → AI Search** and click **Start free trial** (or **I already have an account**).
+3. Follow the steps in the portal, then click **Finish in WordPress**.
+4. Click **Try search**, choose where search appears, then **Switch search on**.
+
+== Frequently Asked Questions ==
+
+= Do I need an account? =
+
+Yes. Breezy AI Search is a hosted service. Starting the free trial from the plugin creates your account; no credit card is needed.
+
+= What does it cost? =
+
+It is free for 14 days, AI answers included. After that you choose a plan based on the size of your site. Current plans and prices are at [www.breezyplugins.com/ai-search/](https://www.breezyplugins.com/ai-search/).
+
+= Can visitors ask follow-up questions? =
+
+Yes. After an answer, a visitor can ask a follow-up and the conversation carries on: the next answer takes into account what they already asked. Answers still come only from your own pages.
+
+= Where do the answers come from? =
+
+Only from your own site. We read your public pages and the AI answers from them, showing the pages it used. It does not answer from the wider internet.
+
+= Will it slow my site down? =
+
+No. Reading your pages and answering questions happen on our servers. On your site, the plugin adds one script, loaded at the end of the page so it doesn't hold up your content, and nothing is stored in your WordPress database apart from the plugin's own settings.
+
+= Does it replace my theme's search box? =
+
+It works with it. With "Use Breezy AI Search for my site's search box" ticked (the default), searching from your existing search box opens Breezy AI Search. Untick it to leave your theme's search as it is, and add a floating button or your own button from the portal's Configuration.
+
+= I connected, but search doesn't appear on my site =
+
+Search is off until you switch it on: open Breezy → AI Search → Configure and click **Switch search on**. Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
+
+= Why is search off on my staging site? =
+
+WordPress labels each site as Production, Staging, Development or Local. Search stays off on test copies so test visits don't count in your analytics or use AI answers from your plan. You can turn it on for test copies under the Advanced tab.
+
+= What is the tag added to my homepage? =
+
+An invisible `breezy-ai-search-verify` meta tag that confirms you own the site. It is removed when you disconnect or uninstall.
+
+= Can I remove "Powered by Breezy Plugins"? =
+
+Yes. White-label is included in our higher plans. See [www.breezyplugins.com/ai-search/](https://www.breezyplugins.com/ai-search/).
+
+= I added the Breezy AI Search code to my site before. Do I need to remove it? =
+
+Please do, wherever you added it (for example a header and footer plugin). If both are there, only one is used, so search won't appear twice, but the plugin's settings are easier to follow with one copy.
+
+= What happens if I deactivate or delete the plugin? =
+
+Search stops showing on your site and the verification tag is removed. Deleting the plugin also removes its settings from WordPress. Your account, the pages we have read and your analytics stay in the portal until you close your account there.
+
+= Does it work on WordPress multisite? =
+
+Yes. Each site in a network is connected, switched on and configured on its own, and each can have its own search. That includes sites that share a domain, such as example.com/one and example.com/two.
+
+== Screenshots ==
+
+1. Visitors ask a question in plain words and get an answer from your own pages, with sources.
+2. Connect in one step: start a free trial, or sign in to the account you already have.
+3. Try search, choose where it appears, then switch it on. Nothing appears on your live site until you do.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.

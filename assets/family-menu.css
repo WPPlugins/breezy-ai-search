@@ -1,0 +1,53 @@
+/* Breezy family admin menu + toolbar — premium items: star, faint tint, divider. Styles only our
+   own items. The tint is translucent so it works on every admin colour scheme; WordPress's own
+   current/hover states still win. */
+
+#adminmenu .wp-submenu a[href$="page=breezy-ai-search"] {
+	background: rgba(65, 229, 250, 0.08);
+}
+#adminmenu .wp-submenu li:has(> a[href$="page=breezy-ai-search"]):not(:last-child) {
+	border-bottom: 1px solid rgba(240, 246, 252, 0.14);
+	margin-bottom: 4px;
+	padding-bottom: 4px;
+}
+#adminmenu .breezy-ais-star,
+#wpadminbar .breezy-ais-star {
+	width: 13px;
+	height: 13px;
+	font-size: 13px;
+	line-height: 1;
+	vertical-align: -1px;
+	color: #41e5fa;
+}
+#wpadminbar #wp-admin-bar-breezy-premium {
+	background: rgba(65, 229, 250, 0.08);
+}
+#wpadminbar #wp-admin-bar-breezy-premium + .ab-submenu {
+	border-top: 1px solid #50575e;
+}
+#wpadminbar #wp-admin-bar-breezy-premium .breezy-ais-star {
+	font-family: dashicons;
+	display: inline-block;
+}
+
+/* Our own icons, used only when the Breezy plugin isn't there to draw its own. Same "b", same
+   size, and the current text colour, so they follow the admin colour scheme and hover states.
+   The toolbar icon keeps WordPress's own .ab-icon box (20px wide, 4px padding above and below) and
+   the 2px nudge WordPress gives its icon glyphs, so it sits level with the icons beside it. */
+.breezy-ais-owns-menu #toplevel_page_breezy .wp-menu-image::before {
+	content: "";
+	background-color: currentColor;
+	-webkit-mask: url("breezy-b.svg") no-repeat center / 22px 22px;
+	mask: url("breezy-b.svg") no-repeat center / 22px 22px;
+}
+#wpadminbar #wp-admin-bar-breezy .breezy-ais-ab-icon {
+	width: 20px;
+	height: 20px;
+	top: 2px;
+	background: currentColor;
+	-webkit-mask: url("breezy-b.svg") no-repeat center / 20px 20px;
+	mask: url("breezy-b.svg") no-repeat center / 20px 20px;
+}
+#wpadminbar #wp-admin-bar-breezy .breezy-ais-ab-icon::before {
+	content: none;
+}
