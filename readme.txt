@@ -4,7 +4,7 @@ Tags: search, ai search, site search, smart search, intelligent search
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,11 +108,11 @@ No. Reading your pages and answering questions happen on our servers. On your si
 
 = Does it replace my theme's search box? =
 
-It works with it. With "Use Breezy AI Search for my site's search box" ticked (the default), searching from your existing search box opens Breezy AI Search. Untick it to leave your theme's search as it is, and add a floating button or your own button from the portal's Configuration.
+Only if you choose. Tick "Use Breezy AI Search for my site's search box" and searching from your existing search box opens Breezy AI Search. Leave it unticked (the default) to keep your theme's search as it is, and add a floating button or your own button from the portal's Configuration instead.
 
 = I connected, but search doesn't appear on my site =
 
-Search is off until you switch it on: open Breezy → AI Search → Configure and click **Switch search on**. Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
+Two things are needed. Search is off until you switch it on: open Breezy → AI Search → Configure and click **Switch search on**. And it needs a place to appear: tick "Use Breezy AI Search for my site's search box", or add a floating button or your own button in the portal's Configuration. Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
 
 = Why is search off on my staging site? =
 
@@ -145,6 +145,11 @@ Yes. Each site in a network is connected, switched on and configured on its own,
 3. Try search, choose where it appears, then switch it on. Nothing appears on your live site until you do.
 
 == Changelog ==
+
+= 1.0.1 =
+* The magnifier icon on the Try search button now shows on every site, including sites where another plugin restyles WordPress icons.
+* New installs no longer start with "Use Breezy AI Search for my site's search box" ticked: you choose where search appears. Sites already set up keep their choice.
+* Clearer setup steps: a note under "Switch it on" says where visitors find search, and the "Recommended" label is gone.
 
 = 1.0.0 =
 * First release.

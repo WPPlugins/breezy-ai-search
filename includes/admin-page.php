@@ -37,7 +37,7 @@ function render_admin_page() {
 			<span class="breezy-ais-spacer"></span>
 			<?php if ( $connected ) : ?>
 				<button type="button" class="button button-primary" data-breezy-ais-try>
-					<span class="dashicons dashicons-search" aria-hidden="true"></span>
+					<svg class="breezy-ais-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 17 17"/></svg>
 					<?php esc_html_e( 'Try search', 'breezy-ai-search' ); ?>
 				</button>
 			<?php endif; ?>
@@ -223,7 +223,7 @@ function render_tab_configure( array $s ) {
 				<li>
 					<strong><?php esc_html_e( 'Choose where it appears', 'breezy-ai-search' ); ?></strong>
 					<?php render_site_search_form( $s ); ?>
-					<span>
+					<span class="breezy-ais-more">
 						<?php esc_html_e( 'Want a floating button, or search somewhere else on your site?', 'breezy-ai-search' ); ?>
 						<a href="<?php echo esc_url( portal_url( '/search/widget' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Choose in the portal\'s Configuration', 'breezy-ai-search' ); ?>&nbsp;&#8599;</a>
 					</span>
@@ -231,6 +231,7 @@ function render_tab_configure( array $s ) {
 				<li>
 					<strong><?php esc_html_e( 'Switch it on', 'breezy-ai-search' ); ?></strong>
 					<span><?php esc_html_e( 'Search appears on your live site straight away. You can switch it off any time.', 'breezy-ai-search' ); ?></span>
+					<span><?php esc_html_e( 'Visitors find search through your site\'s search box (tick it above) or a button you add in the portal.', 'breezy-ai-search' ); ?></span>
 					<?php render_toggle_form( true ); ?>
 				</li>
 			</ol>
@@ -246,7 +247,7 @@ function render_tab_configure( array $s ) {
 				<div>
 					<strong><?php esc_html_e( 'Your site\'s search box', 'breezy-ai-search' ); ?></strong>
 					<?php render_site_search_form( $s ); ?>
-					<span>
+					<span class="breezy-ais-more">
 						<?php esc_html_e( 'Want a floating button, or search somewhere else on your site?', 'breezy-ai-search' ); ?>
 						<a href="<?php echo esc_url( portal_url( '/search/widget' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Choose in the portal\'s Configuration', 'breezy-ai-search' ); ?>&nbsp;&#8599;</a>
 					</span>
@@ -319,7 +320,6 @@ function render_site_search_form( array $s ) {
 		<label>
 			<input type="checkbox" name="use_site_search" value="1" <?php checked( ! empty( $s['use_site_search'] ) ); ?> data-breezy-ais-autosave>
 			<?php esc_html_e( 'Use Breezy AI Search for my site\'s search box', 'breezy-ai-search' ); ?>
-			<span class="breezy-ais-rec"><?php esc_html_e( 'Recommended', 'breezy-ai-search' ); ?></span>
 		</label>
 		<span class="description"><?php esc_html_e( 'Works with WordPress\'s own search form, the Search block and most themes.', 'breezy-ai-search' ); ?></span>
 		<noscript><button type="submit" class="button"><?php esc_html_e( 'Save', 'breezy-ai-search' ); ?></button></noscript>

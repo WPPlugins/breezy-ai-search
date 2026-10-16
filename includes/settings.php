@@ -28,7 +28,7 @@ function defaults() {
 		'connected_site'       => '',
 		'verify_token'         => '',
 		'enabled'              => false,
-		'use_site_search'      => true,
+		'use_site_search'      => false, // The owner chooses where search appears; nothing is ticked for them.
 		'show_on_test_copies'  => false,
 		'ownership'            => 'unknown',
 		'ownership_reason'     => '',
