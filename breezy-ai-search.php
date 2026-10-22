@@ -3,7 +3,7 @@
  * Plugin Name:       Breezy AI Search
  * Plugin URI:        https://www.breezyplugins.com/ai-search/
  * Description:       AI answers and smart site search for WordPress, powered by your own content.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            WhooshPro
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BREEZY_AI_SEARCH_VERSION', '1.0.1' );
+define( 'BREEZY_AI_SEARCH_VERSION', '1.0.2' );
 define( 'BREEZY_AI_SEARCH_FILE', __FILE__ );
 define( 'BREEZY_AI_SEARCH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BREEZY_AI_SEARCH_URL', plugin_dir_url( __FILE__ ) );
