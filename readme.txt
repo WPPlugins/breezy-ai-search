@@ -4,7 +4,7 @@ Tags: search, ai search, site search, smart search, semantic search
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,8 +37,8 @@ It works with the search box your theme already has. Connect the plugin, try it,
 
 1. Install the plugin and click **Start free trial**. No credit card needed.
 2. Your site address is filled in for you. We read your public pages and prepare your search.
-3. Back in WordPress, click **Try search** and ask a question.
-4. Choose where search appears, then **Switch search on**. Nothing changes on your live site until you do.
+3. Back in WordPress, open **Preview** and ask a question.
+4. Choose where search appears in the portal, then open **Go live** and enable search. Nothing changes on your live site until you do.
 
 Your account, the pages we have read, your analytics and your plan are managed in the Breezy AI Search portal. The plugin links you to the right place.
 
@@ -82,7 +82,9 @@ Privacy Policy: https://www.breezyplugins.com/privacy-policy/
 1. Install and activate the plugin.
 2. Open **Breezy → AI Search** and click **Start free trial** (or **I already have an account**).
 3. Follow the steps in the portal, then click **Finish in WordPress**.
-4. Click **Try search**, choose where search appears, then **Switch search on**.
+4. Follow the three steps: **Connect**, **Preview** (ask a question), then **Go live** to enable search.
+
+<iframe class="youtube-player" width="750" height="422" src="https://www.youtube.com/embed/3ozbkibqvhc?version=3&amp;rel=1&amp;showsearch=0&amp;showinfo=1&amp;iv_load_policy=1&amp;fs=1&amp;hl=en-US&amp;autohide=2&amp;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe>
 
 == Frequently Asked Questions ==
 
@@ -112,11 +114,11 @@ Only if you choose. Tick "Use Breezy AI Search for my site's search box" and sea
 
 = I connected, but search doesn't appear on my site =
 
-Two things are needed. Search is off until you switch it on: open Breezy → AI Search → Configure and click **Switch search on**. And it needs a place to appear: tick "Use Breezy AI Search for my site's search box", or add a floating button or your own button in the portal's Configuration. Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
+Two things are needed. Search is off until you enable it: open Breezy → AI Search → Go live, tick the confirmation and click **Enable search**. And it needs a place to appear: add a floating button or your own button in the portal's Configuration and publish it, or open **Site search box** under the steps and tick "Use Breezy AI Search for my site's search box". Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
 
 = Why is search off on my staging site? =
 
-WordPress labels each site as Production, Staging, Development or Local. Search stays off on test copies so test visits don't count in your analytics or use AI answers from your plan. You can turn it on for test copies under the Advanced tab.
+WordPress labels each site as Production, Staging, Development or Local. Search stays off on test copies so test visits don't count in your analytics or use AI answers from your plan. You can turn it on for test copies under Troubleshooting, below the setup steps.
 
 = What is the tag added to my homepage? =
 
@@ -142,9 +144,16 @@ Yes. Each site in a network is connected, switched on and configured on its own,
 
 1. Visitors ask a question in plain words and get an answer from your own pages, with sources.
 2. Connect in one step: start a free trial, or sign in to the account you already have.
-3. Try search, choose where it appears, then switch it on. Nothing appears on your live site until you do.
+3. Three steps: connect, preview, go live. Nothing appears on your live site until you enable search.
 
 == Changelog ==
+
+= 1.1.0 =
+* New setup in three steps: Connect, Preview and Go live. Each step shows what to do next, so you can see where you are at a glance.
+* Preview has its own question box with example questions. Try search on your own content before your visitors see it.
+* Go live asks you to confirm before search is switched on for your site.
+* Moved: the header button is now "Manage in portal". The settings that used to be under Advanced are now under Troubleshooting, below the steps.
+* A setup video in the Installation section.
 
 = 1.0.2 =
 * Maintenance release. Updated the search keywords shown on the plugin's wordpress.org page. No changes to how the plugin works.

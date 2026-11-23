@@ -19,46 +19,73 @@ function guard_action( $action ) {
 }
 
 /**
- * Tabs on the connected page.
+ * The three setup steps on the connected page.
  *
  * @return array<string, string> Slug => label.
  */
-function tabs() {
+function steps() {
 	return array(
-		'configure'  => __( 'Configure', 'breezy-ai-search' ),
-		'portal'     => __( 'Manage in Portal', 'breezy-ai-search' ),
-		'connection' => __( 'Connection', 'breezy-ai-search' ),
-		'advanced'   => __( 'Advanced', 'breezy-ai-search' ),
+		'connect' => __( 'Connect', 'breezy-ai-search' ),
+		'preview' => __( 'Preview', 'breezy-ai-search' ),
+		'golive'  => __( 'Go live', 'breezy-ai-search' ),
 	);
 }
 
-/** A tab slug if it is one of ours, otherwise ''. */
-function clean_tab( $tab ) {
-	return isset( tabs()[ $tab ] ) ? $tab : '';
+/**
+ * The fold-out sections under the steps.
+ *
+ * @return array<string, string> Slug => label.
+ */
+function sections() {
+	return array(
+		'connection'      => __( 'Connection details', 'breezy-ai-search' ),
+		'searchbox'       => __( 'Site search box', 'breezy-ai-search' ),
+		'troubleshooting' => __( 'Troubleshooting', 'breezy-ai-search' ),
+	);
 }
 
-/** URL of a tab (the first tab is the plain page URL). */
-function tab_url( $tab ) {
-	return page_url( 'configure' === $tab ? array() : array( 'tab' => $tab ) );
+/** A step slug if it is one of ours, otherwise ''. */
+function clean_step( $step ) {
+	return isset( steps()[ $step ] ) ? $step : '';
 }
 
-/** Hidden field that brings the owner back to the tab they acted on. */
-function tab_field( $tab ) {
-	printf( '<input type="hidden" name="breezy_ai_search_tab" value="%s">', esc_attr( $tab ) );
+/** A section slug if it is one of ours, otherwise ''. */
+function clean_section( $section ) {
+	return isset( sections()[ $section ] ) ? $section : '';
 }
 
-/** Redirect back to our page (and the tab the action came from) with an optional notice. */
-function back( $notice = '' ) {
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- allowlisted tab name only; callers have checked their nonce.
-	$tab  = isset( $_REQUEST['breezy_ai_search_tab'] ) ? clean_tab( sanitize_key( wp_unslash( $_REQUEST['breezy_ai_search_tab'] ) ) ) : '';
-	$args = array();
-	if ( '' !== $tab && 'configure' !== $tab ) {
-		$args['tab'] = $tab;
+/**
+ * Query arguments that show a view: a step, or the page with one section folded open.
+ *
+ * @param string $view A step or section slug.
+ * @return array<string, string>
+ */
+function view_args( $view ) {
+	if ( '' !== clean_step( $view ) ) {
+		return array( 'step' => $view );
 	}
+	return '' !== clean_section( $view ) ? array( 'open' => $view ) : array();
+}
+
+/** URL of a step, or of the page with a section folded open (and scrolled to). */
+function view_url( $view ) {
+	return page_url( view_args( $view ) ) . ( '' !== clean_section( $view ) ? '#breezy-ais-' . $view : '' );
+}
+
+/** Hidden field that brings the owner back to the step or section they acted on. */
+function view_field( $view ) {
+	printf( '<input type="hidden" name="breezy_ai_search_view" value="%s">', esc_attr( $view ) );
+}
+
+/** Redirect back to our page (and the step or section the action came from) with an optional notice. */
+function back( $notice = '' ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- allowlisted view name only; callers have checked their nonce.
+	$view = isset( $_REQUEST['breezy_ai_search_view'] ) ? sanitize_key( wp_unslash( $_REQUEST['breezy_ai_search_view'] ) ) : '';
+	$args = view_args( $view );
 	if ( '' !== $notice ) {
 		$args['breezy_ai_search_notice'] = $notice;
 	}
-	wp_safe_redirect( page_url( $args ) );
+	wp_safe_redirect( page_url( $args ) . ( isset( $args['open'] ) ? '#breezy-ais-' . $args['open'] : '' ) );
 	exit;
 }
 
@@ -90,7 +117,7 @@ add_action(
 		$values = parse_snippet( is_string( $code ) ? $code : '' );
 		if ( is_wp_error( $values ) ) {
 			set_transient( 'breezy_ai_search_manual_error_' . get_current_user_id(), $values->get_error_message(), 60 );
-			wp_safe_redirect( page_url( is_connected() ? array( 'tab' => 'advanced' ) : array( 'view' => 'manual' ) ) );
+			wp_safe_redirect( is_connected() ? view_url( 'troubleshooting' ) : page_url( array( 'view' => 'manual' ) ) );
 			exit;
 		}
 		save_connection( $values );
@@ -107,6 +134,11 @@ add_action(
 		$on = isset( $_POST['enabled'] ) && '1' === $_POST['enabled'];
 		if ( $on && ! is_connected() ) {
 			back();
+		}
+		// Going live asks the owner to confirm their portal setup first (the tick box in step 3).
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard_action().
+		if ( $on && empty( $_POST['portal_confirmed'] ) ) {
+			back( 'confirm_needed' );
 		}
 		update_settings( array( 'enabled' => $on ) );
 		back( $on ? 'switched_on' : 'switched_off' );
@@ -202,7 +234,7 @@ function is_our_screen( $hook_suffix ) {
 }
 
 /**
- * Our page's assets. The widget loads here too (and nowhere else in admin) so "Try search" works.
+ * Our page's assets. The widget loads here too (and nowhere else in admin) so the Preview step works.
  *
  * @param string $hook_suffix Current admin page.
  */

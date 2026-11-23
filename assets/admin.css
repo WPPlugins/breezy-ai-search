@@ -14,11 +14,6 @@
 }
 .breezy-ais-ver { font-size: 12px; color: #646970; border: 1px solid #c3c4c7; border-radius: 10px; padding: 0 7px; background: #fff; }
 .breezy-ais-spacer { flex: 1; }
-/* Inline SVG, not an icon font: it takes the button's text colour, so another plugin's rule for
-   .dashicons (seen on a customer site, 2026-10-16) cannot make it invisible. */
-.breezy-ais-head .button .breezy-ais-icon { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; color: inherit; }
-.breezy-ais-head .button .breezy-ais-icon circle,
-.breezy-ais-head .button .breezy-ais-icon path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .breezy-ais-card { background: #fff; border: 1px solid #c3c4c7; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04); padding: 16px 20px; margin: 0 0 16px; }
 .breezy-ais-card h2 { margin-top: 0; }
 .breezy-ais-hero { max-width: 620px; padding: 28px 32px; }
@@ -34,26 +29,16 @@
 .breezy-ais-status strong { display: block; font-size: 15px; color: #1d2327; }
 .breezy-ais-status span { font-size: 12.5px; color: #646970; }
 .breezy-ais-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.breezy-ais-dot.is-on { background: #00a32a; box-shadow: 0 0 0 4px #edfaef; }
+.breezy-ais-dot.is-on { background: #46a337; box-shadow: 0 0 0 4px #edfaef; }
 .breezy-ais-dot.is-off { background: #8c8f94; box-shadow: 0 0 0 4px #f0f0f1; }
-.breezy-ais-nsteps { margin: 6px 0 0 1.4em; }
-.breezy-ais-nsteps > li { padding: 12px 0; border-top: 1px solid #f0f0f1; }
-.breezy-ais-nsteps > li:first-child { border-top: 0; }
-.breezy-ais-nsteps > li > strong { display: block; margin-bottom: 3px; font-size: 14px; color: #1d2327; }
-.breezy-ais-nsteps > li > span { display: block; font-size: 12.5px; color: #646970; margin: 4px 0; }
-.breezy-ais-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #f0f0f1; }
+.breezy-ais-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 0; border-top: 1px solid #f0f0f1; }
 .breezy-ais-row strong { display: block; color: #1d2327; }
 .breezy-ais-row span { font-size: 12.5px; color: #646970; }
-.breezy-ais-inline-form { margin: 6px 0 0; }
 .breezy-ais-check-form { margin: 8px 0 4px; }
 .breezy-ais-check-form label { font-size: 13px; color: #1d2327; }
 .breezy-ais-check-form .description { display: block; margin: 2px 0 0 24px; }
 /* A line of space between the search box choice and the pointer to the portal. */
-.breezy-ais-card .breezy-ais-more { display: block; margin-top: 12px; }
-.breezy-ais-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.breezy-ais-tile { border: 1px solid #dcdcde; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
-.breezy-ais-tile span { font-size: 12.5px; color: #646970; flex: 1; }
-.breezy-ais-tile a { font-size: 12.5px; text-decoration: none; margin-top: 4px; }
+.breezy-ais .breezy-ais-more { display: block; margin: 12px 0 0; font-size: 12.5px; color: #646970; }
 .breezy-ais-kv { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 7px 12px; margin: 14px 0; }
 .breezy-ais-kv dt { color: #646970; }
 .breezy-ais-kv dd { margin: 0; overflow-wrap: anywhere; }
@@ -64,22 +49,23 @@
 .breezy-ais-tip { background: #f0f6fc; border: 1px solid #c5d9ed; border-radius: 4px; padding: 10px 12px; font-size: 12.5px; }
 .breezy-ais-help { font-size: 12px; color: #646970; }
 @media (max-width: 782px) {
-	.breezy-ais-tiles, .breezy-ais-kv { grid-template-columns: minmax(0, 1fr); }
+	.breezy-ais-kv { grid-template-columns: minmax(0, 1fr); }
 	.breezy-ais-row { flex-direction: column; align-items: flex-start; }
 }
 .breezy-ais-warn { color: #996800; }
 /* Status line, tabs and their panels */
-.breezy-ais-statusbar { margin-bottom: 12px; padding: 12px 20px; }
+.breezy-ais-statusbar { margin-bottom: 12px; padding: 12px 20px; min-height: 63px; box-sizing: border-box; display: flex; align-items: center; }
 .breezy-ais-statusbar .breezy-ais-status { padding: 0; }
 .breezy-ais .breezy-ais-tabs { margin: 0; padding-top: 0; }
 .breezy-ais-tabpanel { border-top: 0; }
-.breezy-ais-tabpanel > .breezy-ais-row:first-child { border-top: 0; padding-top: 4px; }
-.breezy-ais-tabpanel > .description:first-child { margin: 0 0 12px; }
-.breezy-ais-tabpanel > .breezy-ais-nsteps { margin-top: 0; }
 .breezy-ais-row > div > span { display: block; }
 .breezy-ais-embed { background: #f6f7f7; resize: vertical; white-space: pre; font-size: 12px; }
 /* Dialogs */
 .breezy-ais-dialog { border: 0; border-radius: 8px; padding: 0; max-width: 440px; width: calc(100% - 32px); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); color: #1d2327; }
+/* A dialog that has not been opened stays hidden even when another stylesheet on the admin page
+   gives every <dialog> a display value (seen on a test site, 2026-11-16: both dialogs showed at
+   the foot of the page). */
+.breezy-ais-dialog:not([open]) { display: none !important; }
 .breezy-ais-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 .breezy-ais-dialog-body { padding: 22px 24px 18px; }
 .breezy-ais-dialog h2 { margin: 0 0 10px; font-size: 18px; }
@@ -87,3 +73,75 @@
 .breezy-ais-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .breezy-ais .button.breezy-ais-danger-solid, .breezy-ais .button.breezy-ais-danger-solid:focus { background: #d63638; border-color: #d63638; color: #fff; }
 .breezy-ais .button.breezy-ais-danger-solid:hover { background: #b32d2e; border-color: #b32d2e; color: #fff; }
+/* Setup steps (Connect, Preview, Go live) */
+.breezy-ais-head .breezy-ais-portal-cta { white-space: nowrap; }
+.breezy-ais-tabnum { color: #646970; }
+.breezy-ais-wizard { padding: 20px; }
+.breezy-ais-wizard h2 { font-size: 18px; font-weight: 600; line-height: 1.4; color: #1d2327; margin: 0 0 10px; }
+.breezy-ais-wizard > p { margin: 0 0 12px; max-width: 760px; }
+.breezy-ais-stepcaption { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #646970; margin-bottom: 10px; }
+.breezy-ais .breezy-ais-muted { color: #646970; }
+.breezy-ais-conncard { display: flex; align-items: center; gap: 15px; border: 1px solid #c3c4c7; background: #fafafa; padding: 16px; margin: 18px 0; }
+.breezy-ais-conncard > div { flex: 1 1 200px; min-width: 0; }
+.breezy-ais-conncard strong { font-size: 14px; color: #1d2327; }
+.breezy-ais-conncard p { margin: 3px 0 0; font-size: 12.5px; color: #646970; }
+.breezy-ais-okmark { display: grid; place-items: center; flex: none; width: 35px; height: 35px; border-radius: 50%; background: #e7f4e9; color: #008a20; font-size: 20px; line-height: 1; }
+.breezy-ais-pill { margin-left: auto; flex: none; font-size: 12px; color: #008a20; background: #e7f4e9; border-radius: 15px; padding: 3px 10px; }
+.breezy-ais-callout { display: flex; align-items: center; gap: 20px; padding: 18px; background: #f0f6fc; border: 1px solid #b6cee2; margin: 20px 0; }
+.breezy-ais-callout > div { flex: 1; min-width: 0; }
+.breezy-ais-callout h3 { font-size: 15px; margin: 0 0 6px; color: #1d2327; }
+.breezy-ais-callout p { margin: 0; color: #50575e; }
+.breezy-ais-callout .button { flex: none; }
+.breezy-ais-info { background: #f0f6fc; border: 1px solid #c5d9ed; padding: 13px; margin: 20px 0; font-size: 13px; }
+.breezy-ais-info-warn { background: #fcf9e8; border-color: #f0d98c; }
+.breezy-ais-wizardfoot { display: flex; justify-content: space-between; align-items: center; gap: 15px; border-top: 1px solid #dcdcde; padding-top: 18px; margin-top: 22px; }
+.breezy-ais-previewnotice { padding: 12px 15px; margin: 20px 0; background: #f0f6fc; border-left: 4px solid #2271b1; }
+/* The preview box borrows the search window's dark look, so it reads as "the search", not a form. */
+.breezy-ais-searchbox { background: #101217; color: #e8eaf0; border-radius: 10px; padding: 25px; }
+.breezy-ais-searchbox h3 { margin: 0 0 14px; font-size: 14px; color: #fff; }
+.breezy-ais-searchbox p { margin: 0 0 14px; color: #c1c5cf; }
+.breezy-ais-searchrow { display: flex; gap: 8px; }
+.breezy-ais .breezy-ais-searchrow input[type="search"] { flex: 1; min-width: 0; width: 100%; margin: 0; padding: 12px 13px; min-height: 0; line-height: 1.4; font-size: 14px; background: #151821; border: 1px solid #363b49; border-radius: 7px; color: #fff; box-shadow: none; }
+.breezy-ais .breezy-ais-searchrow input[type="search"]::placeholder { color: #8b91a0; }
+.breezy-ais .breezy-ais-searchrow input[type="search"]:focus { border-color: #74c8ff; box-shadow: 0 0 0 1px #74c8ff; outline: 2px solid transparent; }
+.breezy-ais-searchrow button { flex: none; padding: 0 16px; font-size: 16px; line-height: 1; background: #3a6ff0; border: 1px solid #3a6ff0; border-radius: 3px; color: #fff; cursor: pointer; }
+.breezy-ais-searchrow button:hover { background: #2f5fd6; border-color: #2f5fd6; }
+.breezy-ais-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.breezy-ais-chips button { padding: 6px 12px; font-size: 12px; line-height: 1.4; background: transparent; border: 1px solid #434854; border-radius: 3px; color: #d7dce6; cursor: pointer; }
+.breezy-ais-chips button:hover { border-color: #8b91a0; color: #fff; }
+.breezy-ais-searchbox button:focus-visible { outline: 2px solid #74c8ff; outline-offset: 2px; }
+.breezy-ais-contenthint { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin: 20px 0; font-size: 13px; color: #646970; }
+.breezy-ais-contenthint a { font-size: 12px; white-space: nowrap; }
+.breezy-ais-summaryrow { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid #e8eaf0; }
+.breezy-ais-summaryrow strong { color: #1d2327; text-align: right; overflow-wrap: anywhere; }
+.breezy-ais-confirm { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; }
+.breezy-ais .breezy-ais-confirm input { margin: 2px 0 0; flex: none; }
+.breezy-ais-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+.breezy-ais-stepsline { border-top: 1px solid #f0f0f1; margin-top: 24px; padding-top: 20px; color: #646970; }
+.breezy-ais-stepsline strong { color: #1d2327; }
+.breezy-ais-stepsline p { margin: 4px 0 12px; }
+/* Fold-out sections under the steps: quiet links, stacked. Each opens in place, so they never
+   change order. */
+.breezy-ais-secondary { border-top: 1px solid #c3c4c7; padding-top: 15px; font-size: 12px; }
+.breezy-ais-section { margin-bottom: 10px; scroll-margin-top: 48px; }
+.breezy-ais-section > summary { width: fit-content; cursor: pointer; color: #2271b1; }
+.breezy-ais-section > summary:hover { color: #135e96; }
+.breezy-ais-section-body { margin: 10px 0 16px; font-size: 13px; }
+.breezy-ais-section-body h3 { font-size: 14px; margin: 20px 0 6px; }
+.breezy-ais-section-body > .breezy-ais-kv:first-child,
+.breezy-ais-section-body > .breezy-ais-check-form:first-child,
+.breezy-ais-section-body > p:first-child { margin-top: 0; }
+.breezy-ais-section-body > :last-child { margin-bottom: 0; }
+@media (max-width: 782px) {
+	.breezy-ais-head { flex-wrap: wrap; }	.breezy-ais-callout { flex-direction: column; align-items: flex-start; }
+	.breezy-ais-conncard { flex-wrap: wrap; }
+	.breezy-ais-pill { margin-left: 50px; }
+	.breezy-ais-contenthint { flex-direction: column; align-items: flex-start; }
+	.breezy-ais-summaryrow { flex-direction: column; gap: 3px; }
+	.breezy-ais-summaryrow strong { text-align: left; }
+	.breezy-ais-wizardfoot { flex-wrap: wrap; }
+	/* A long site address wraps inside the button instead of pushing the page sideways. */
+	.breezy-ais .breezy-ais-wizardfoot button.button { max-width: 100%; height: auto; white-space: normal; line-height: 1.4; padding-top: 9px; padding-bottom: 9px; }
+}
+/* Space between Save and the Back link under the paste-a-code box. */
+.breezy-ais .button + .button-link { margin-left: 12px; }

@@ -53,7 +53,7 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_on_site' );
  * Data attributes for our tag. Everything the widget needs travels as attributes on its own tag,
  * so strict Content Security Policies keep working (no inline script).
  *
- * @param bool $for_display True for the copy shown on the Advanced tab (what visitors' pages get).
+ * @param bool $for_display True for the copy shown under Troubleshooting (what visitors' pages get).
  * @return array<string, string>
  */
 function widget_attributes( $for_display = false ) {
@@ -68,7 +68,7 @@ function widget_attributes( $for_display = false ) {
 		$attrs['data-breezy-ai-search-site-id'] = $s['site_id'];
 	}
 	if ( ! $for_display && is_admin() ) {
-		// Our own admin page: "Try search" is the only way in. No floating button the owner saved
+		// Our own admin page: the Preview step is the only way in. No floating button the owner saved
 		// in the portal, no search-box hook, no Ctrl+K (WordPress's command palette uses it).
 		$attrs['data-breezy-ai-search-triggers'] = 'none';
 	}
@@ -86,7 +86,7 @@ function widget_attributes( $for_display = false ) {
 }
 
 /**
- * The code the plugin adds to visitor pages, laid out for reading (Advanced tab). Built from the
+ * The code the plugin adds to visitor pages, laid out for reading (Troubleshooting). Built from the
  * saved values, like the real tag; it can be pasted back into "Replace with a new code".
  */
 function embed_code() {
