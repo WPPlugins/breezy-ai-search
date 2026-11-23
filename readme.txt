@@ -4,7 +4,7 @@ Tags: search, ai search, site search, smart search, semantic search
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,7 +84,7 @@ Privacy Policy: https://www.breezyplugins.com/privacy-policy/
 3. Follow the steps in the portal, then click **Finish in WordPress**.
 4. Follow the three steps: **Connect**, **Preview** (ask a question), then **Go live** to enable search.
 
-<iframe class="youtube-player" width="750" height="422" src="https://www.youtube.com/embed/3ozbkibqvhc?version=3&amp;rel=1&amp;showsearch=0&amp;showinfo=1&amp;iv_load_policy=1&amp;fs=1&amp;hl=en-US&amp;autohide=2&amp;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe>
+https://www.youtube.com/watch?v=3ozbkibqvhc
 
 == Frequently Asked Questions ==
 
@@ -147,6 +147,9 @@ Yes. Each site in a network is connected, switched on and configured on its own,
 3. Three steps: connect, preview, go live. Nothing appears on your live site until you enable search.
 
 == Changelog ==
+
+= 1.1.1 =
+* The setup video now shows in the Installation section on wordpress.org.
 
 = 1.1.0 =
 * New setup in three steps: Connect, Preview and Go live. Each step shows what to do next, so you can see where you are at a glance.
