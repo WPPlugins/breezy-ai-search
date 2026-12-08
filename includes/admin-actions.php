@@ -39,7 +39,6 @@ function steps() {
 function sections() {
 	return array(
 		'connection'      => __( 'Connection details', 'breezy-ai-search' ),
-		'searchbox'       => __( 'Site search box', 'breezy-ai-search' ),
 		'troubleshooting' => __( 'Troubleshooting', 'breezy-ai-search' ),
 	);
 }
@@ -135,11 +134,6 @@ add_action(
 		if ( $on && ! is_connected() ) {
 			back();
 		}
-		// Going live asks the owner to confirm their portal setup first (the tick box in step 3).
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard_action().
-		if ( $on && empty( $_POST['portal_confirmed'] ) ) {
-			back( 'confirm_needed' );
-		}
 		update_settings( array( 'enabled' => $on ) );
 		back( $on ? 'switched_on' : 'switched_off' );
 	}
@@ -151,15 +145,18 @@ add_action(
 		guard_action( 'prefs' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in guard_action().
 		$changes = array();
-		if ( isset( $_POST['has_site_search'] ) ) {
-			$changes['use_site_search'] = ! empty( $_POST['use_site_search'] );
+		if ( isset( $_POST['has_placement'], $_POST['placement'] ) ) {
+			$placement = sanitize_key( wp_unslash( $_POST['placement'] ) );
+			if ( in_array( $placement, PLACEMENTS, true ) ) {
+				$changes['placement'] = $placement;
+			}
 		}
 		if ( isset( $_POST['has_test_copies'] ) ) {
 			$changes['show_on_test_copies'] = ! empty( $_POST['show_on_test_copies'] );
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_settings( $changes );
-		back( 'saved' );
+		back( ! empty( settings()['enabled'] ) ? 'saved_live' : 'saved' );
 	}
 );
 

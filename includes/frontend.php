@@ -57,22 +57,29 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_on_site' );
  * @return array<string, string>
  */
 function widget_attributes( $for_display = false ) {
-	$s     = settings();
-	$attrs = array(
+	$s        = settings();
+	$on_admin = ! $for_display && is_admin();
+	$attrs    = array(
 		'data-breezy-ai-search-api-key'   => $s['api_key'],
 		'data-breezy-ai-search-tenant-id' => $s['tenant_id'],
 		'data-breezy-ai-search-api-url'   => $s['api_url'],
-		'data-breezy-ai-search-platform'  => 'wordpress',
 	);
+	// The platform attribute tells the widget that WordPress decides placement, which turns off its
+	// built-in floating button. "Floating button" leaves it off on visitor pages, so the widget acts
+	// as a pasted embed: the placements saved in the portal, or the floating button when there are
+	// none. Our admin page always sends it (needed for triggers="none" below).
+	if ( $on_admin || 'floating' !== $s['placement'] ) {
+		$attrs['data-breezy-ai-search-platform'] = 'wordpress';
+	}
 	if ( '' !== $s['site_id'] ) {
 		$attrs['data-breezy-ai-search-site-id'] = $s['site_id'];
 	}
-	if ( ! $for_display && is_admin() ) {
+	if ( $on_admin ) {
 		// Our own admin page: the Preview step is the only way in. No floating button the owner saved
 		// in the portal, no search-box hook, no Ctrl+K (WordPress's command palette uses it).
 		$attrs['data-breezy-ai-search-triggers'] = 'none';
 	}
-	if ( ( $for_display || ! is_admin() ) && ! empty( $s['use_site_search'] ) ) {
+	if ( ! $on_admin && 'searchbox' === $s['placement'] ) {
 		$attrs['data-breezy-ai-search-site-search'] = 'on';
 		// A search submitted the normal way (?s=…) still lands in Breezy AI Search.
 		if ( ! $for_display && is_search() ) {

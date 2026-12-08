@@ -24,6 +24,11 @@ function render_admin_page() {
 	$tab    = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	$connected = is_connected();
+	// The search box choice moved from its own fold-out section into step 1 (1.2.0).
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only query value.
+	if ( '' === $step && isset( $_GET['open'] ) && 'searchbox' === $_GET['open'] ) {
+		$step = 'connect';
+	}
 	if ( '' === $open ) {
 		// Links from before the setup steps replaced the tabs (1.0.2 and earlier).
 		if ( 'connection' === $tab ) {
@@ -70,8 +75,8 @@ function render_notice( $notice ) {
 		'connected'      => array( 'success', __( "You're connected. Search is ready to try. It isn't on your site until you enable it.", 'breezy-ai-search' ) ),
 		'switched_on'    => array( 'success', __( 'Search is on your site. If you use a page cache, clear it so every visitor sees the change.', 'breezy-ai-search' ) ),
 		'switched_off'   => array( 'info', __( 'Search is off. Visitors see your theme\'s normal search.', 'breezy-ai-search' ) ),
-		'confirm_needed' => array( 'error', __( 'Tick the box to confirm your portal setup, then enable search.', 'breezy-ai-search' ) ),
 		'saved'          => array( 'success', __( 'Saved.', 'breezy-ai-search' ) ),
+		'saved_live'     => array( 'success', __( 'Saved. Your website uses the new setting now. If you use a page cache, clear it.', 'breezy-ai-search' ) ),
 		'disconnected'   => array( 'info', __( 'Disconnected. Your account, pages and analytics are still in the portal.', 'breezy-ai-search' ) ),
 		'expired'        => array( 'error', __( 'That connection link has expired or was already used. For your security, each link works once. Please connect again.', 'breezy-ai-search' ) ),
 		'invalid'        => array( 'error', __( 'We could not read the details sent back from the portal. Please connect again.', 'breezy-ai-search' ) ),
@@ -170,25 +175,6 @@ function render_portal_button( $path ) {
 	<?php
 }
 
-/**
- * A highlighted pointer to the portal: heading, a line of text and the "Manage in portal" button.
- *
- * @param string $title Heading.
- * @param string $text  Supporting line.
- * @param string $path  Portal path the button opens.
- */
-function render_portal_callout( $title, $text, $path ) {
-	?>
-	<div class="breezy-ais-callout">
-		<div>
-			<h3><?php echo esc_html( $title ); ?></h3>
-			<p><?php echo esc_html( $text ); ?></p>
-		</div>
-		<?php render_portal_button( $path ); ?>
-	</div>
-	<?php
-}
-
 /** Whether search is held back here because this is a test copy of the site. */
 function paused_on_test_copy( array $s ) {
 	return is_test_copy() && empty( $s['show_on_test_copies'] );
@@ -258,7 +244,6 @@ function render_connected( array $s, $step, $open ) {
 	<div class="breezy-ais-secondary">
 		<?php
 		render_section_connection( $s, 'connection' === $open );
-		render_section_searchbox( $s, 'searchbox' === $open );
 		render_section_troubleshooting( $s, 'troubleshooting' === $open );
 		?>
 	</div>
@@ -310,7 +295,7 @@ function render_step_connect( array $s ) {
 	render_step_caption( 1 );
 	?>
 	<h2><?php esc_html_e( 'Your website is connected', 'breezy-ai-search' ); ?></h2>
-	<p class="breezy-ais-muted"><?php esc_html_e( 'Choose how search appears in the Breezy portal, then return here to preview it and go live.', 'breezy-ai-search' ); ?></p>
+	<p class="breezy-ais-muted"><?php esc_html_e( 'Choose where visitors open search, then preview it and go live.', 'breezy-ai-search' ); ?></p>
 
 	<div class="breezy-ais-conncard">
 		<span class="breezy-ais-okmark" aria-hidden="true">&#10003;</span>
@@ -331,16 +316,74 @@ function render_step_connect( array $s ) {
 		<span class="breezy-ais-pill"><?php esc_html_e( 'Connected', 'breezy-ai-search' ); ?></span>
 	</div>
 
-	<?php
-	render_portal_callout(
-		__( 'Set up and manage your search in Breezy', 'breezy-ai-search' ),
-		__( 'Choose a search button or placement, customise its appearance and manage searchable pages. Publish your configuration in the portal when you\'re ready.', 'breezy-ai-search' ),
-		'/search/widget'
-	);
-	?>
-	<div class="breezy-ais-info"><?php esc_html_e( 'Already configured search? Continue to preview. Search stays off on your website until you enable it in step 3.', 'breezy-ai-search' ); ?></div>
+	<?php render_placement_choice( $s ); ?>
+
+	<div class="breezy-ais-contenthint">
+		<span><?php esc_html_e( 'Want to change the button\'s colour, position or wording?', 'breezy-ai-search' ); ?></span>
+		<a href="<?php echo esc_url( portal_url( '/search/widget' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Customise in the portal', 'breezy-ai-search' ); ?>&nbsp;&#8599;</a>
+	</div>
 	<?php
 	render_wizard_foot( '', 'preview', __( 'Continue to preview', 'breezy-ai-search' ) );
+}
+
+/**
+ * Step 1: where visitors open search. One choice, saved as soon as it is picked (no JavaScript:
+ * the Save button).
+ */
+function render_placement_choice( array $s ) {
+	$options = array(
+		'floating'  => array(
+			__( 'Floating button', 'breezy-ai-search' ),
+			__( 'A search button in the corner of every page. Works with any theme. If you have set up your own placement in the portal, that is used instead.', 'breezy-ai-search' ),
+		),
+		'searchbox' => array(
+			__( 'My site\'s search box', 'breezy-ai-search' ),
+			__( 'Your theme\'s search box opens Breezy AI Search. Works with WordPress\'s own search form, the Search block and most themes.', 'breezy-ai-search' ),
+		),
+		'portal'    => array(
+			__( 'Only what I set up in the portal', 'breezy-ai-search' ),
+			__( 'For your own button, a search bar inside a page, or more than one placement, such as a floating button and your search box together.', 'breezy-ai-search' ),
+		),
+	);
+	?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="breezy-ais-place">
+		<input type="hidden" name="action" value="breezy_ai_search_prefs">
+		<input type="hidden" name="has_placement" value="1">
+		<?php view_field( 'connect' ); ?>
+		<?php wp_nonce_field( 'breezy_ai_search_prefs' ); ?>
+		<fieldset>
+			<legend><h3><?php esc_html_e( 'Where should visitors open search?', 'breezy-ai-search' ); ?></h3></legend>
+			<p class="breezy-ais-muted"><?php esc_html_e( 'You can change this at any time.', 'breezy-ai-search' ); ?></p>
+			<?php foreach ( $options as $value => $text ) : ?>
+				<label class="breezy-ais-option<?php echo $value === $s['placement'] ? ' is-chosen' : ''; ?>">
+					<input type="radio" name="placement" value="<?php echo esc_attr( $value ); ?>" <?php checked( $value, $s['placement'] ); ?> data-breezy-ais-autosave>
+					<span class="breezy-ais-optiontext">
+						<strong>
+							<?php echo esc_html( $text[0] ); ?>
+							<?php if ( 'floating' === $value ) : ?>
+								<span class="breezy-ais-tag"><?php esc_html_e( 'Recommended', 'breezy-ai-search' ); ?></span>
+							<?php endif; ?>
+						</strong>
+						<span>
+							<?php echo esc_html( $text[1] ); ?>
+							<?php if ( 'portal' === $value ) : ?>
+								<a href="<?php echo esc_url( portal_url( '/search/widget' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Set it up in the portal', 'breezy-ai-search' ); ?>&nbsp;&#8599;</a>
+							<?php endif; ?>
+						</span>
+					</span>
+					<span class="breezy-ais-sketch is-<?php echo esc_attr( $value ); ?>" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+				</label>
+			<?php endforeach; ?>
+		</fieldset>
+		<noscript><button type="submit" class="button"><?php esc_html_e( 'Save', 'breezy-ai-search' ); ?></button></noscript>
+	</form>
+	<?php
+}
+
+/** "Visitors open search from: …" for step 3 and the setup-complete view. */
+function placement_label( array $s ) {
+	$labels = placements();
+	return $labels[ $s['placement'] ];
 }
 
 /** Step 2, Preview: ask a real question; the answer opens in the search window, from the owner's own pages. */
@@ -387,13 +430,13 @@ function preview_key( array $s ) {
 	return 'breezy-ais-tried-' . substr( md5( $s['tenant_id'] . '|' . $s['site_id'] ), 0, 12 );
 }
 
-/** Step 3, Go live (search still off): summary, the owner's confirmation, then the enable button. */
+/** Step 3, Go live (search still off): summary with where visitors open search, then the enable button. */
 function render_step_golive( array $s ) {
 	$types = environment_labels();
 	render_step_caption( 3 );
 	?>
 	<h2><?php esc_html_e( 'Ready to go live?', 'breezy-ai-search' ); ?></h2>
-	<p class="breezy-ais-muted"><?php esc_html_e( 'Confirm your setup in the portal, then enable search on this website.', 'breezy-ai-search' ); ?></p>
+	<p class="breezy-ais-muted"><?php esc_html_e( 'Check the summary, then enable search on this website.', 'breezy-ai-search' ); ?></p>
 
 	<div class="breezy-ais-summaryrow">
 		<span><?php esc_html_e( 'Website', 'breezy-ai-search' ); ?></span>
@@ -403,20 +446,17 @@ function render_step_golive( array $s ) {
 		<span><?php esc_html_e( 'Search preview', 'breezy-ai-search' ); ?></span>
 		<strong data-breezy-ais-tried="<?php echo esc_attr( preview_key( $s ) ); ?>" data-breezy-ais-tried-text="<?php esc_attr_e( 'Sample question tried', 'breezy-ai-search' ); ?>"><?php esc_html_e( 'Not tried yet', 'breezy-ai-search' ); ?></strong>
 	</div>
-	<?php if ( ! empty( $s['use_site_search'] ) ) : ?>
-		<div class="breezy-ais-summaryrow">
-			<span><?php esc_html_e( 'Site search box', 'breezy-ai-search' ); ?></span>
-			<strong><?php esc_html_e( 'Opens Breezy AI Search', 'breezy-ai-search' ); ?></strong>
+	<div class="breezy-ais-summaryrow">
+		<span><?php esc_html_e( 'Visitors open search from', 'breezy-ai-search' ); ?></span>
+		<strong><?php echo esc_html( placement_label( $s ) ); ?> &middot; <a href="<?php echo esc_url( view_url( 'connect' ) ); ?>"><?php esc_html_e( 'Change', 'breezy-ai-search' ); ?></a></strong>
+	</div>
+
+	<?php if ( 'portal' === $s['placement'] ) : ?>
+		<div class="breezy-ais-info breezy-ais-info-warn">
+			<?php esc_html_e( 'Make sure you have set up a way to open search in the portal, or visitors won\'t see one.', 'breezy-ai-search' ); ?>
+			<a href="<?php echo esc_url( portal_url( '/search/widget' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open Configuration', 'breezy-ai-search' ); ?>&nbsp;&#8599;</a>
 		</div>
 	<?php endif; ?>
-
-	<?php
-	render_portal_callout(
-		__( 'Check your portal configuration', 'breezy-ai-search' ),
-		__( 'Make sure you have chosen where visitors open search and published your configuration. Manage these settings in the portal.', 'breezy-ai-search' ),
-		'/search/widget'
-	);
-	?>
 
 	<?php if ( paused_on_test_copy( $s ) ) : ?>
 		<div class="breezy-ais-info breezy-ais-info-warn">
@@ -436,23 +476,19 @@ function render_step_golive( array $s ) {
 		<input type="hidden" name="enabled" value="1">
 		<?php view_field( 'golive' ); ?>
 		<?php wp_nonce_field( 'breezy_ai_search_toggle' ); ?>
-		<label class="breezy-ais-confirm">
-			<input type="checkbox" name="portal_confirmed" value="1" required data-breezy-ais-confirm>
-			<span><?php esc_html_e( 'I have configured a way to open search and published my configuration in the portal.', 'breezy-ai-search' ); ?></span>
-		</label>
-		<div class="breezy-ais-info">
+		<p class="breezy-ais-muted">
 			<?php
 			printf(
 				/* translators: %s: this site's address. */
-				esc_html__( 'This is your confirmation. WordPress does not check the portal configuration here. Enabling search loads it on %s; you can turn it off at any time.', 'breezy-ai-search' ),
+				esc_html__( 'Enabling search loads it on %s. You can turn it off at any time.', 'breezy-ai-search' ),
 				esc_html( site_host() )
 			);
 			?>
-		</div>
+		</p>
 		<p class="breezy-ais-muted" data-breezy-ais-untried><?php esc_html_e( 'We recommend trying a question in step 2 before launch.', 'breezy-ai-search' ); ?></p>
 		<div class="breezy-ais-wizardfoot">
 			<a class="button" href="<?php echo esc_url( view_url( 'preview' ) ); ?>">&larr; <?php esc_html_e( 'Back', 'breezy-ai-search' ); ?></a>
-			<button type="submit" class="button button-primary" data-breezy-ais-enable>
+			<button type="submit" class="button button-primary">
 				<?php
 				/* translators: %s: this site's address. */
 				printf( esc_html__( 'Enable search on %s', 'breezy-ai-search' ), esc_html( site_host() ) );
@@ -464,12 +500,12 @@ function render_step_golive( array $s ) {
 	<?php
 }
 
-/** Step 3 once search is on: confirmation, where to manage it, and how to pause it. */
+/** Step 3 once search is on: where visitors open search, where to manage it, and how to pause it. */
 function render_step_live( array $s ) {
 	?>
 	<div class="breezy-ais-stepcaption"><?php esc_html_e( 'Setup complete', 'breezy-ai-search' ); ?></div>
 	<h2><?php esc_html_e( 'Search is enabled on your website', 'breezy-ai-search' ); ?></h2>
-	<p><?php esc_html_e( 'Check your website to confirm visitors can open search from the placement you configured in the portal.', 'breezy-ai-search' ); ?></p>
+	<p><?php echo esc_html( live_lede( $s ) ); ?></p>
 
 	<div class="breezy-ais-conncard">
 		<span class="breezy-ais-okmark" aria-hidden="true">&#10003;</span>
@@ -480,7 +516,11 @@ function render_step_live( array $s ) {
 				printf( esc_html__( 'Enabled on %s', 'breezy-ai-search' ), esc_html( site_host() ) );
 				?>
 			</strong>
-			<p><?php esc_html_e( 'Your appearance and content settings are managed in Breezy.', 'breezy-ai-search' ); ?></p>
+			<p>
+				<?php esc_html_e( 'Visitors open search from:', 'breezy-ai-search' ); ?>
+				<strong><?php echo esc_html( placement_label( $s ) ); ?></strong>
+				&middot; <a href="<?php echo esc_url( view_url( 'connect' ) ); ?>"><?php esc_html_e( 'Change', 'breezy-ai-search' ); ?></a>
+			</p>
 		</div>
 	</div>
 
@@ -635,31 +675,16 @@ function render_section_connection( array $s, $open ) {
 	render_section_end();
 }
 
-/**
- * Site search box: the one placement WordPress itself controls. Every other placement (floating
- * button, your own button) is chosen in the portal.
- */
-function render_section_searchbox( array $s, $open ) {
-	render_section_start( 'searchbox', $open );
-	?>
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="breezy-ais-check-form">
-		<input type="hidden" name="action" value="breezy_ai_search_prefs">
-		<input type="hidden" name="has_site_search" value="1">
-		<?php view_field( 'searchbox' ); ?>
-		<?php wp_nonce_field( 'breezy_ai_search_prefs' ); ?>
-		<label>
-			<input type="checkbox" name="use_site_search" value="1" <?php checked( ! empty( $s['use_site_search'] ) ); ?> data-breezy-ais-autosave>
-			<strong><?php esc_html_e( 'Use Breezy AI Search for my site\'s search box', 'breezy-ai-search' ); ?></strong>
-		</label>
-		<span class="description"><?php esc_html_e( 'Works with WordPress\'s own search form, the Search block and most themes. It takes effect while search is enabled.', 'breezy-ai-search' ); ?></span>
-		<noscript><button type="submit" class="button"><?php esc_html_e( 'Save', 'breezy-ai-search' ); ?></button></noscript>
-	</form>
-	<p class="breezy-ais-more">
-		<?php esc_html_e( 'Want a floating button, or search somewhere else on your site?', 'breezy-ai-search' ); ?>
-		<a href="<?php echo esc_url( portal_url( '/search/widget' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Choose in the portal\'s Configuration', 'breezy-ai-search' ); ?>&nbsp;&#8599;</a>
-	</p>
-	<?php
-	render_section_end();
+/** The first line of the setup-complete view, for the chosen placement. */
+function live_lede( array $s ) {
+	switch ( $s['placement'] ) {
+		case 'floating':
+			return __( 'Visitors see a search button in the corner of every page, unless you set up your own placement in the portal. Customise its look in the portal.', 'breezy-ai-search' );
+		case 'searchbox':
+			return __( 'Your site\'s search box now opens Breezy AI Search. Try it on your website.', 'breezy-ai-search' );
+		default:
+			return __( 'Check your website to confirm visitors can open search from the placement you set up in the portal.', 'breezy-ai-search' );
+	}
 }
 
 /** Troubleshooting: the code on the pages, replacing it, and the test-copy setting. */

@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 const OPTION     = 'breezy_ai_search_settings';
 const PAGE_SLUG  = 'breezy-ai-search';
 const CAPABILITY = 'manage_options';
+const PLACEMENTS = array( 'floating', 'searchbox', 'portal' ); // See placements().
 
 /**
  * Default values. Search starts OFF after connecting: the owner turns it on deliberately.
@@ -28,7 +29,7 @@ function defaults() {
 		'connected_site'       => '',
 		'verify_token'         => '',
 		'enabled'              => false,
-		'use_site_search'      => false, // The owner chooses where search appears; nothing is ticked for them.
+		'placement'            => 'floating', // Where visitors open search: see placements().
 		'show_on_test_copies'  => false,
 		'ownership'            => 'unknown',
 		'ownership_reason'     => '',
@@ -43,7 +44,36 @@ function defaults() {
  */
 function settings() {
 	$saved = get_option( OPTION, array() );
-	return array_merge( defaults(), is_array( $saved ) ? $saved : array() );
+	if ( ! is_array( $saved ) ) {
+		$saved = array();
+	}
+	// A site set up before the placement choice (1.1.x and earlier) keeps what it had: the search
+	// box when its old checkbox was ticked, otherwise only the placements saved in the portal. Read
+	// from the saved option itself, before the defaults are merged in: the default (floating) is for
+	// fresh installs only. A saved option exists only after the owner has acted (connect, enable,
+	// save), so a fresh install has none. The next save stores the derived value.
+	if ( array() !== $saved && ! in_array( $saved['placement'] ?? null, PLACEMENTS, true ) ) {
+		$saved['placement'] = ! empty( $saved['use_site_search'] ) ? 'searchbox' : 'portal';
+	}
+	return array_merge( defaults(), $saved );
+}
+
+/**
+ * Where visitors open search, as the owner chooses it in step 1.
+ *
+ * - floating:  no platform attribute on the tag, so the widget acts as a pasted embed: the
+ *              placements saved in the portal, or its built-in floating button when there are none.
+ * - searchbox: the theme's search box opens search (platform + site-search attributes).
+ * - portal:    only the placements saved in the portal (platform attribute, no search box hook).
+ *
+ * @return array<string, string> Slug => label.
+ */
+function placements() {
+	return array(
+		'floating'  => __( 'Floating button', 'breezy-ai-search' ),
+		'searchbox' => __( "Your site's search box", 'breezy-ai-search' ),
+		'portal'    => __( 'What you set up in the portal', 'breezy-ai-search' ),
+	);
 }
 
 /**

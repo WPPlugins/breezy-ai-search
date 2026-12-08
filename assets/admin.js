@@ -1,4 +1,4 @@
-/* Breezy AI Search — admin page behaviour: preview search, go-live confirmation, dialogs, copy, auto-save checkboxes. */
+/* Breezy AI Search — admin page behaviour: preview search, dialogs, copy, auto-save choices. */
 ( function () {
 	'use strict';
 	var pending = null; // The button or link a confirmation dialog was opened for.
@@ -79,15 +79,6 @@
 		}
 	}
 
-	// Step 3: the enable button waits for the confirmation tick. Without JavaScript the box is
-	// simply required, and the server checks it either way.
-	function syncEnable( box ) {
-		var button = box.form ? box.form.querySelector( '[data-breezy-ais-enable]' ) : null;
-		if ( button ) {
-			button.disabled = ! box.checked;
-		}
-	}
-
 	// A link to a fold-out section (#breezy-ais-connection, …) opens it.
 	function openTargetSection() {
 		var id = window.location.hash.slice( 1 );
@@ -151,9 +142,7 @@
 	} );
 
 	document.addEventListener( 'change', function ( event ) {
-		if ( event.target.matches( '[data-breezy-ais-confirm]' ) ) {
-			syncEnable( event.target );
-		} else if ( event.target.matches( '[data-breezy-ais-autosave]' ) && event.target.form ) {
+		if ( event.target.matches( '[data-breezy-ais-autosave]' ) && event.target.form ) {
 			event.target.form.submit();
 		}
 	} );
@@ -162,11 +151,6 @@
 
 	function ready() {
 		openTargetSection();
-
-		var box = document.querySelector( '[data-breezy-ais-confirm]' );
-		if ( box ) {
-			syncEnable( box );
-		}
 
 		var tried = document.querySelector( '[data-breezy-ais-tried]' );
 		if ( tried && remembered( tried.getAttribute( 'data-breezy-ais-tried' ) ) ) {
@@ -178,6 +162,6 @@
 		}
 	}
 
-	// A page restored from the back/forward cache keeps the tick but not the button state.
+	// Runs again for a page restored from the back/forward cache.
 	window.addEventListener( 'pageshow', ready );
 }() );

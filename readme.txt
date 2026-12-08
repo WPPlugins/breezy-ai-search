@@ -4,7 +4,7 @@ Tags: search, ai search, site search, smart search, semantic search
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,14 +16,14 @@ AI answers and smart site search for WordPress. Visitors ask in plain words and 
 
 Breezy AI Search replaces WordPress's keyword search with AI that understands a question asked in plain words and answers it from your own pages, with links to where the answer came from. It only answers from your site's content.
 
-It works with the search box your theme already has. Connect the plugin, try it, switch it on.
+Visitors open it from a floating search button, or from the search box your theme already has. Connect the plugin, try it, switch it on.
 
 = What your visitors get =
 
 * **A direct answer** to their question, written from your own pages, with the sources shown.
 * **Follow-up conversation.** They can keep asking, and each answer remembers what they asked before.
 * **Search that understands meaning,** not just matching words. Typos and different wording still find the right page.
-* **Their own language.** The search box follows the visitor's browser language.
+* **Your site's language.** The search box follows your site's language, in supported languages.
 * **PDF documents on your site** can be searched and answered from too.
 
 = What you get =
@@ -38,7 +38,7 @@ It works with the search box your theme already has. Connect the plugin, try it,
 1. Install the plugin and click **Start free trial**. No credit card needed.
 2. Your site address is filled in for you. We read your public pages and prepare your search.
 3. Back in WordPress, open **Preview** and ask a question.
-4. Choose where search appears in the portal, then open **Go live** and enable search. Nothing changes on your live site until you do.
+4. Choose where visitors open search: a floating button (the default), your site's search box, or what you set up in the portal. Then open **Go live** and enable search. Nothing changes on your live site until you do.
 
 Your account, the pages we have read, your analytics and your plan are managed in the Breezy AI Search portal. The plugin links you to the right place.
 
@@ -55,7 +55,7 @@ The search box shows a small "Powered by Breezy Plugins" line to your visitors. 
 
 = Good to know =
 
-* Works with WordPress's own search form, the Search block and most themes. You can also add a floating search button, or open search from any button or link on your site.
+* Comes with a floating search button that works with any theme. Or use your own search box: works with WordPress's own search form, the Search block and most themes. In the portal you can also open search from any button or link on your site.
 * Search stays off on staging, development and local copies of your site unless you turn it on there, so test visits don't count in your analytics.
 * Works with page caching plugins. Clear the page cache after you switch search on or off.
 * Works with a strict Content Security Policy: everything travels on one script tag, with no inline script.
@@ -110,11 +110,11 @@ No. Reading your pages and answering questions happen on our servers. On your si
 
 = Does it replace my theme's search box? =
 
-Only if you choose. Tick "Use Breezy AI Search for my site's search box" and searching from your existing search box opens Breezy AI Search. Leave it unticked (the default) to keep your theme's search as it is, and add a floating button or your own button from the portal's Configuration instead.
+Only if you choose. In step 1 (Connect), under "Where should visitors open search?", choose **My site's search box** and searching from your existing search box opens Breezy AI Search. The default is a floating search button, which leaves your theme's search as it is. To have both, or your own button, choose **Only what I set up in the portal** and set it up in the portal's Configuration.
 
 = I connected, but search doesn't appear on my site =
 
-Two things are needed. Search is off until you enable it: open Breezy → AI Search → Go live, tick the confirmation and click **Enable search**. And it needs a place to appear: add a floating button or your own button in the portal's Configuration and publish it, or open **Site search box** under the steps and tick "Use Breezy AI Search for my site's search box". Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
+Search is off until you enable it: open Breezy → AI Search → Go live and click **Enable search**. Check where visitors open it in step 1: if you chose **Only what I set up in the portal**, add a button or other placement in the portal's Configuration and publish it. Then clear any page cache. Your theme must call `wp_footer()`, which nearly all themes do.
 
 = Why is search off on my staging site? =
 
@@ -147,6 +147,11 @@ Yes. Each site in a network is connected, switched on and configured on its own,
 3. Three steps: connect, preview, go live. Nothing appears on your live site until you enable search.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: choose where visitors open search in step 1. A floating search button (the new default), your site's search box, or what you set up in the portal. Sites already set up keep how they work now.
+* Going live no longer asks you to tick a confirmation. Step 3 shows where visitors will open search instead.
+* Fixed: the description said search follows the visitor's browser language. It follows your site's language.
 
 = 1.1.1 =
 * The setup video now shows in the Installation section on wordpress.org.
